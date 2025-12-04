@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giỏ Hàng</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="../css/giaodien.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+ 
+</head>
+<body>
+
+<header class="py-3">
+  <div class="container d-flex justify-content-between align-items-center">
+
+  <!-- Logo + tên -->
+  <div class="d-flex align-items-center gap-3">
+    <img id="logo" src="../img/logo.png" alt="Logo">
+    <h3 class="m-0 text-white fw-bold">KingOfCamera</h3>
+  </div>
+
+  <!-- Thanh tìm kiếm -->
+  <form class="d-flex" style="width: 45%">
+    <input class="form-control" type="text" placeholder="Tìm kiếm sản phẩm..." />
+    <button class="btn btn-light ms-1">🔍</button>
+  </form>
+
+  <!-- Tài khoản -->
+  <div class="d-flex align-items-center gap-3">
+    <a href="../html/DangNhap.html" class="text-white cart-btn">
+      <i class="fa-solid fa-user"></i> Tài khoản
+    </a>
+
+  <!-- Giỏ hàng -->
+  <div class="d-flex align-items-center gap-2 position-relative">
+    <a href="../html/gioHang.html" class="text-white cart-btn">
+      <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng
+    </a>
+    <span id="cart-count"
+          style="position:absolute; top:0; right:-5px;
+                 background:rgb(245, 126, 126); color:white; 
+                 padding:2px 6px; border-radius:50%; font-size:12px;
+                 pointer-events: none;">
+      0
+    </span></div>
+  </div>
+  </div>
+
+  <div class="container">
+    <div class="container">
+    <ul id="menu">
+        <li id="danhmuc-li">Danh mục sản phẩm
+            <!-- Menu con sẽ được nhúng vào đây -->
+        </li>
+        <li><a href="../html/TrangChu.html">Trang chủ</a></li>
+        <li><a href="../html/gioithieu.html">Giới thiệu</a></li>
+        <li><a href="../html/totalProduct.html">Sản Phẩm</a></li>
+        <li><a href="../html/lienhe.html">Liên hệ</a></li>
+    </ul>
+  </div>
+</header>
+<div class="container mt-4">
+    <div id = 'qc'>
+        <div><img src="../img/h1.png" alt="" width="640"></div>
+        <div><img src="../img/h2.png" alt="" width="640"></div>
+    </div>
+</div>
+<!-- 🔶 GIỎ HÀNG -->
+
+<div class="content-wrapper">
+    <!-- Nội dung trang Giỏ Hàng, Slide QC, Product List, v.v -->
+  </div>
+
+<div class="container py-4">
+    <h2 class="text-center text-primary fw-bold mb-4">🛒 GIỎ HÀNG</h2>
+
+    <div class="cart-box shadow-sm p-4 bg-white rounded">
+        <table class="table table-hover align-middle text-center">
+            <thead class="table-primary">
+                <tr>
+                    <th>Hình</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                    <th>Tổng</th>
+                    <th>Xóa</th>
+                </tr>
+            </thead>
+            <tbody id="cart-table"></tbody>
+        </table>
+
+        <div class="text-end mt-4">
+            <h4 class="fw-bold">Tổng tiền: <span id="total-price" class="text-danger"></span></h4>
+            <button id="checkout-btn" class="btn btn-primary mt-3">Thanh toán</button>
+          </div>
+    </div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+<script>
+  fetch('/html/footer.html')
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById('footer-placeholder').innerHTML = data;
+    });
+</script>
+
+<!-- Modal Thanh toán -->
+<div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="checkoutModalLabel">Xác nhận thanh toán</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Bạn có chắc chắn muốn thanh toán <strong><span id="modal-total-price"></span></strong> không?
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+        <button type="button" id="confirm-checkout" class="btn btn-success">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Bundle JS (bao gồm Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Các file JS của bạn -->
+<script src="../js/khongbiet.js"></script>
+<script src="../js/gioHang.js"></script>
+<script src="../js/product1.js"></script>
+<script src="../js/thanhtoan.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", updateCartCount);
+</script>
+
+<script>
+fetch('../html/danhmuc.html')
+  .then(response => response.text())
+  .then(data => {
+      document.getElementById('danhmuc-li').innerHTML += data;
+  });
+</script>
+
+<div id="footer-placeholder"></div>
+
+<script>
+  fetch('../html/footer.html')
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById('footer-placeholder').innerHTML = data;
+    });
+</script>
+
+</body>
+</html>

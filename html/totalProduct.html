@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sản phẩm</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="../css/giaodien.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+ 
+</head>
+<body>
+
+<header class="py-3">
+  <div class="container d-flex justify-content-between align-items-center">
+
+    <div class="d-flex align-items-center gap-3">
+      <img id="logo" src="../img/logo.png">
+      <h3 class="m-0 text-white fw-bold">KingOfCamera</h3>
+    </div>
+
+    <!-- Thanh tìm kiếm -->
+    <form class="d-flex" style="width: 45%" id="search-form" onsubmit="return doSearch()">
+    <input class="form-control" type="text" id="search-input" placeholder="Tìm kiếm sản phẩm..." />
+    <button class="btn btn-light ms-1" type="submit">🔍</button>
+    </form>
+
+    <div class="d-flex align-items-center gap-3">
+      <a href="../html/DangNhap.html" class="text-white  cart-btn">
+        <i class="fa-solid fa-user"></i> Tài khoản
+      </a>
+    <div class="d-flex align-items-center gap-2 position-relative">
+      <a href="../html/gioHang.html" class="text-white cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng
+      </a>
+      <span id="cart-count"
+            style="position:absolute; top:0; right:-5px;
+                  background:rgb(245, 126, 126); color:white; 
+                  padding:2px 6px; border-radius:50%; font-size:12px;
+                  pointer-events: none;">
+        0
+      </span>
+    </div>
+    </div>
+  </div>
+  <div class="container">
+    <ul id="menu">
+        <li id="danhmuc-li">Danh mục sản phẩm
+            <!-- Menu con sẽ được nhúng vào đây -->
+        </li>
+        <li><a href="../html/TrangChu.html">Trang chủ</a></li>
+        <li><a href="../html/gioithieu.html">Giới thiệu</a></li>
+        <li id="SanPham"><a href="../html/totalProduct.html">Sản Phẩm</a></li>
+        <li><a href="../html/lienhe.html">Liên hệ</a></li>
+    </ul>
+  </div>
+</header>
+<div class="container mt-4">
+    <div id = 'qc'>
+        <div><img src="../img/h1.png" alt="" width="640"></div>
+        <div><img src="../img/h2.png" alt="" width="640"></div>
+    </div>
+</div>
+<!-- Hiển thị kết quả tìm kiếm -->
+<div class="container mt-4">
+    <h4 id="search-title" class="fw-bold text-center" style="display:none;"></h4>
+    <div id="search-results" class="row"></div>
+</div>
+<div class="container mt-4">
+    <div id="product-detail"></div>
+</div>
+
+<div class="container mt-4">
+    <h5 class="fw-bold"></h5>
+
+    <div class="brand-list">
+        <div class="brand-list">
+    <div class="brand-item">
+        <a href="../html/Sony.html">
+            <img src="../img/Sony.png">
+        </a>
+    </div>
+
+    <div class="brand-item">
+        <a href="../html/Canon.html">
+            <img src="../img/Canon.png">
+        </a>
+    </div>
+
+    <div class="brand-item">
+        <a href="../html/FujiFilm.html">
+            <img src="../img/FujiFilm.png">
+        </a>
+    </div>
+
+    <div class="brand-item">
+        <a href="../html/Nikon.html">
+            <img src="../img/Nikon.png">
+        </a>
+    </div>
+
+
+</div>
+
+
+<div class="container mt-4">
+    <div class="product-list">
+    <!--Sony-->
+        <div class="product-card" onclick="openProduct(1)">
+            <span class="sale-badge">Giảm 20%</span>
+
+            <img class="product-img" src="../img/Sony nb.png">
+
+            <h5 class="product-name">Máy ảnh kỹ thuật số Sony ZV-E10</h5>
+
+            <p class="price-sale">13.590.000đ</p>
+            <p class="price-old">16.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(2)">
+            <span class="sale-badge">Giảm 14%</span>
+
+            <img class="product-img" src="../img/Sony_2.png">
+
+            <h5 class="product-name">Máy ảnh kỹ thuật số Sony ZV-E10L</h5>
+
+            <p class="price-sale">18.990.000đ</p>
+            <p class="price-old">16.290.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(3)">
+            <span class="sale-badge">Giảm 16%</span>
+
+            <img class="product-img" src="../img/Sony_3.png">
+
+            <h5 class="product-name">Máy ảnh kỹ thuật số Sony ILCE-6400 (Body Only)</h5>
+
+            <p class="price-sale">17.690.000đ</p>
+            <p class="price-old">20.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(4)">
+            <span class="sale-badge">Giảm 13%</span>
+
+            <img class="product-img" src="../img/Sony_4.png">
+
+            <h5 class="product-name">Máy ảnh kỹ thuật số Sony ILCE-6400M + Ống kính Zoom 18-135MM</h5>
+
+            <p class="price-sale">25.990.000đ</p>
+            <p class="price-old">29.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(5)">
+
+            <img class="product-img" src="../img/Sony_5.png">
+
+            <h5 class="product-name">Lens máy ảnh Sony E 11mm F1.8</h5>
+
+            <p class="price-sale">10.990.000đ</p>
+            
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <!--Canon-->
+        <div class="product-card" onclick="openProduct(1)">
+            <span class="sale-badge">Giảm 20%</span>
+
+            <img class="product-img" src="../img/Sony nb.png">
+
+            <h5 class="product-name">Máy ảnh kỹ thuật số Sony ZV-E10</h5>
+
+            <p class="price-sale">13.590.000đ</p>
+            <p class="price-old">16.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(7)">
+            <span class="sale-badge">Giảm 17%</span>
+
+            <img class="product-img" src="../img/Canon2.png">
+
+            <h5 class="product-name">Máy ảnh Canon EOS R100</h5>
+
+            <p class="price-sale">13.290.000đ</p>
+            <p class="price-old">16.020.000đ</p>
+
+            <div class="bottom-row">
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(14)">
+            <span class="sale-badge">Giảm 4%</span>
+
+            <img class="product-img" src="../img/FujiFilm noibat2.png">
+
+            <h5 class="product-name">Máy ảnh Fujifilm Instax Mini Evo</h5>
+
+            <p class="price-sale">5.750.000đ</p>
+            <p class="price-old">5.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(15)">
+            <span class="sale-badge">Giảm 2%</span>
+
+            <img class="product-img" src="../img/FujiFilm noibat.png">
+
+            <h5 class="product-name">Máy ảnh Fujifilm Instax Mini 12 chụp ảnh lấy liền</h5>
+
+            <p class="price-sale">2.350.000đ</p>
+            <p class="price-old">2.390.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(19)">
+            <span class="sale-badge">Giảm 4%</span>
+
+            <img class="product-img" src="../img/mayINAnh.png">
+
+            <h5 class="product-name">Máy in ảnh lấy liền Fujifilm Instax Mini Link 2</h5>
+
+            <p class="price-sale">3.350.000đ</p>
+
+            <p class="price-old">3.490.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <!-- Canon -->
+         <div class="product-card" onclick="openProduct(6)">
+            <span class="sale-badge">Giảm 14%</span>
+
+            <img class="product-img" src="../img/Canon1.png">
+
+            <h5 class="product-name">Máy ảnh Canon EOS R50</h5>
+
+            <p class="price-sale">18.990.000đ</p>
+            <p class="price-old">21.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(7)">
+            <span class="sale-badge">Giảm 17%</span>
+
+            <img class="product-img" src="../img/Canon2.png">
+
+            <h5 class="product-name">Máy ảnh Canon EOS R100</h5>
+
+            <p class="price-sale">13.290.000đ</p>
+            <p class="price-old">16.020.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(8)">
+            <span class="sale-badge">Giảm 22%</span>
+
+            <img class="product-img" src="../img/Canon3.png">
+
+            <h5 class="product-name">Máy ảnh Canon EOS RP (Body Only)</h5>
+
+            <p class="price-sale">17.990.000đ</p>
+            <p class="price-old">22.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(9)">
+            <span class="sale-badge">Giảm 23%</span>
+
+            <img class="product-img" src="../img/Canon4.png">
+
+            <h5 class="product-name">Máy ảnh Canon EOS R8 (Body)</h5>
+
+            <p class="price-sale">27.990.000đ</p>
+            <p class="price-old">36.290.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(10)">
+            <span class="sale-badge">Giảm 21%</span>
+            <img class="product-img" src="../img/Canon5.png">
+
+            <h5 class="product-name">Máy ảnh Canon EOS R50 V (RF-S14-30mm f/4-6.3 IS STM PZ)</h5>
+
+            <p class="price-sale">22.990.000đ</p>
+            <p class="price-old">29.000.000đ</p>
+            
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+            
+        </div>
+        <div class="product-card" onclick="openProduct(11)">
+            <span class="sale-badge">Giảm 28%</span>
+
+            <img class="product-img" src="../img/Canon6.png">
+
+            <h5 class="product-name">
+Máy ảnh Canon EOS R6 Mark II (Body)</h5>
+
+            <p class="price-sale">41.990.000đ</p>
+            <p class="price-old">58.490.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(12)">
+            <span class="sale-badge">Giảm 22%</span>
+
+            <img class="product-img" src="../img/Canon7.png">
+
+            <h5 class="product-name">
+Máy ảnh Canon PowerShot V1</h5>
+
+            <p class="price-sale">23.490.000</p>
+            <p class="price-old">29.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(13)">
+
+            <img class="product-img" src="../img/Canon8.png">
+
+            <h5 class="product-name">
+Lens máy ảnh Canon RF50mm f/1.8 STM</h5>
+
+            <p class="price-sale">5.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <!--Fujifilm-->
+        <div class="product-card" onclick="openProduct(14)">
+            <span class="sale-badge">Giảm 4%</span>
+
+            <img class="product-img" src="../img/f1.png">
+
+            <h5 class="product-name">Máy ảnh Fujifilm Instax Mini Evo</h5>
+
+            <p class="price-sale">5.750.000đ</p>
+            <p class="price-old">5.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(15)">
+            <span class="sale-badge">Giảm 2%</span>
+
+            <img class="product-img" src="../img/f2.png">
+
+            <h5 class="product-name">Máy ảnh Fujifilm Instax Mini 12 chụp ảnh lấy liền</h5>
+
+            <p class="price-sale">2.350.000đ</p>
+            <p class="price-old">2.320.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(16)">
+            <span class="sale-badge">Giảm 12%</span>
+
+            <img class="product-img" src="../img/f3.png">
+
+            <h5 class="product-name">Máy ảnh kỹ thuật số Fujifilm X-M5 (Only Body)</h5>
+
+            <p class="price-sale">26.490.000đ</p>
+            <p class="price-old">29.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(17)">
+            <span class="sale-badge">Giảm 9%</span>
+
+            <img class="product-img" src="../img/f6.png">
+
+            <h5 class="product-name">
+Máy ảnh Fujifilm X-T5</h5>
+
+            <p class="price-sale">40.990.000đ</p>
+            <p class="price-old">44.290.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(18)">
+            <span class="sale-badge">Giảm 5%</span>
+            <img class="product-img" src="../img/f7.png">
+
+            <h5 class="product-name"> Máy ảnh kỹ thuật số Fujifilm X-M5 (Kèm Ống Kính XC 15-45mm F3.5-5.6 OIS PZ)</h5>
+
+            <p class="price-sale">29.500.000đ</p>
+            <p class="price-old">31.000.000đ</p>
+            
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+            
+        </div>
+        <div class="product-card" onclick="openProduct(19)">
+            <span class="sale-badge">Giảm 4%</span>
+
+            <img class="product-img" src="../img/f8.png">
+
+            <h5 class="product-name">
+Máy in ảnh lấy liền Fujifilm Instax Mini Link 2</h5>
+
+            <p class="price-sale">3.350.000đ</p>
+            <p class="price-old">3.490.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(20)">
+
+            <img class="product-img" src="../img/f9.png">
+
+            <h5 class="product-name">
+Máy ảnh kỹ thuật số Fujifilm X-T50 (Only Body)</h5>
+
+            <p class="price-sale">38.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(21)">
+
+            <img class="product-img" src="../img/f10.png">
+
+            <h5 class="product-name">
+Máy ảnh kỹ thuật số Fujifilm X-S20 (Only Body)</h5>
+
+            <p class="price-sale">34.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <!--Nikon-->
+        <div class="product-card" onclick="openProduct(22)">
+            <span class="sale-badge">Giảm 2%</span>
+
+            <img class="product-img" src="../img/N1 (1).png">
+
+            <h5 class="product-name">Máy ảnh kỹ thuật số Nikon Z30 Kit Kèm Ống Kính Z DX 16-50mm F3.5-6.3 VR</h5>
+
+            <p class="price-sale">18.990.000đ</p>
+            <p class="price-old">19.990.000đ</p>
+
+            <div class="bottom-row">
+                
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(23)">
+            
+
+            <img class="product-img" src="../img/N2.png">
+
+            <h5 class="product-name">Máy quay phim kỹ thuật số Nikon ZR</h5>
+
+            <p class="price-sale">59.990.000đ</p>
+            
+
+            <div class="bottom-row">
+                
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(24)">
+        
+
+            <img class="product-img" src="../img/N3.png">
+
+            <h5 class="product-name">Máy ảnh Nikon Z8</h5>
+
+            <p class="price-sale">Liên hệ để báo giá</p>
+            
+
+            <div class="bottom-row">
+                
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(25)">
+            
+
+            <img class="product-img" src="../img/N4.png">
+
+            <h5 class="product-name">
+Máy ảnh Nikon D7000</h5>
+
+            <p class="price-sale">Liên hệ để báo giá</p>
+
+            <div class="bottom-row">
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
+
+
+<div id="footer-placeholder"></div>
+
+<script>
+window.onload = function () {
+    const params = new URLSearchParams(window.location.search);
+    const keyword = params.get("search");
+
+    // nếu không có từ khóa thì không làm gì (vẫn hiện danh sách gốc)
+    if (!keyword) return;
+
+    // Hiển thị tiêu đề tìm kiếm
+    const titleEl = document.getElementById("search-title");
+    if (titleEl) {
+        titleEl.innerText = `Kết quả tìm kiếm cho: "${keyword}"`;
+        titleEl.style.display = "block";
+    }
+
+    // Ẩn các phần danh sách sản phẩm gốc để chỉ còn kết quả tìm kiếm + footer
+    // - ẩn phần chứa các product-card (thường có class "product-list")
+    // - ẩn phần brand-list nếu bạn muốn
+    const selectorsToHide = [
+      ".product-list",     // khối chứa card sản phẩm (trang bạn gửi)
+      ".brand-list",       // khối logo brand (nếu có)
+      "#product-list",     // phần dùng để render nếu có
+      "#qc"                // banner quảng cáo (nếu bạn muốn ẩn)
+    ];
+    selectorsToHide.forEach(sel => {
+        document.querySelectorAll(sel).forEach(el => {
+            // ẩn hoàn toàn để không chiếm chỗ
+            el.style.display = "none";
+        });
+    });
+
+    // Lấy kết quả, render vào #search-results
+    const results = searchProducts(keyword);
+    const container = document.getElementById("search-results");
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (results.length === 0) {
+        container.innerHTML = "<p class='text-center'>Không tìm thấy sản phẩm nào.</p>";
+        return;
+    }
+
+    results.forEach(p => {
+        container.innerHTML += `
+            <div class="col-md-3 mb-3">
+                <div class="card p-2 h-100">
+                    <img src="${p.img}" class="card-img-top" style="object-fit:contain; max-height:180px;">
+                    <div class="card-body d-flex flex-column">
+                        <h6 class="card-title">${p.name}</h6>
+                        <p class="text-danger fw-bold mb-2">${p.price}</p>
+                        <button onclick="openProduct(${p.id})" class="btn btn-dark mt-auto">Xem chi tiết</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+
+    // cuộn lên phần kết quả (tùy thích)
+    container.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+</script>
+
+
+<script>
+  fetch('/html/footer.html')
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById('footer-placeholder').innerHTML = data;
+    });
+</script>
+
+
+
+<script>
+    function openProduct(id) {
+        window.location.href = `product1.html?id=${id}`;
+        }
+</script>
+  <script src="../js/khongbiet.js"></script>
+  <script src="../js/timkiem.js"></script>
+  <script src="../js/product1.js"></script>
+  <script src="../js/totalProduct.js"></script>
+
+<script>
+fetch('../html/danhmuc.html')
+  .then(response => response.text())
+  .then(data => {
+      document.getElementById('danhmuc-li').innerHTML += data;
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông tin sản phẩm</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/giaodien.css">
+</head>
+
+<body>
+
+
+  <header class="py-3">
+  <div class="container d-flex justify-content-between align-items-center">
+
+    <div class="d-flex align-items-center gap-3">
+      <img id="logo" src="../img/logo.png">
+
+      <h3 class="m-0 text-white fw-bold">KingOfCamera</h3>
+    </div>
+
+    <form class="d-flex" style="width: 45%">
+      <input class="form-control" type="text" placeholder="Tìm kiếm sản phẩm..." />
+      <button class="btn btn-light ms-1">🔍</button>
+    </form>
+
+    <div class="d-flex align-items-center gap-3">
+      <a href="../html/DangNhap.html" class="text-white  cart-btn">
+        <i class="fa-solid fa-user"></i> Tài khoản
+      </a>
+    </div>
+    <div class="d-flex align-items-center gap-3 position-relative">
+      <a href="../html/gioHang.html" class="text-white cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng
+      </a>
+      <span id="cart-count"
+            style="position:absolute; top:0; right:-5px;
+                  background:rgb(245, 126, 126); color:white; 
+                  padding:2px 6px; border-radius:50%; font-size:12px;
+                  pointer-events: none;">
+        0
+      </span>
+    </div>
+
+  </div>
+
+  <div class="container">
+    <ul id="menu">
+        <li id="danhmuc-li">Danh mục sản phẩm
+            <!-- Menu con sẽ được nhúng vào đây -->
+        </li>
+        <li><a href="../html/TrangChu.html">Trang chủ</a></li>
+        <li><a href="../html/gioithieu.html">Giới thiệu</a></li>
+        <li id="SanPham"><a href="../html/totalProduct.html">Sản Phẩm</a></li>
+        <li><a href="../html/lienhe.html">Liên hệ</a></li>
+    </ul>
+  </div>
+</header>
+<div class="container mt-4">
+    <div id = 'qc'>
+        <div><img src="../img/h1.png" alt="" width="640"></div>
+        <div><img src="../img/h2.png" alt="" width="640"></div>
+    </div>
+</div>
+<div class="container mt-4">
+    <div id="product-detail"></div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+<script>
+  fetch('/html/footer.html')
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById('footer-placeholder').innerHTML = data;
+    });
+</script>
+<script>
+fetch('../html/danhmuc.html')
+  .then(response => response.text())
+  .then(data => {
+      document.getElementById('danhmuc-li').innerHTML += data;
+  });
+</script>
+
+<script src="../js/khongbiet.js"></script>
+<script src="../js/product1.js"></script>
+<script src="../js/timkiem.js"></script>
+<script src="../js/totalProduct.js"></script>
+</body>
+</html>

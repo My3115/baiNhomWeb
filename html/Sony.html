@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sony</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="../css/giaodien.css">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+ 
+</head>
+<body>
+
+<header class="py-3">
+  <div class="container d-flex justify-content-between align-items-center">
+
+    <div class="d-flex align-items-center gap-3">
+      <img id="logo" src="../img/logo.png">
+
+      <h3 class="m-0 text-white fw-bold">KingOfCamera</h3>
+    </div>
+
+    <form class="d-flex" style="width: 45%">
+      <input class="form-control" type="text" placeholder="Tìm kiếm sản phẩm..." />
+      <button class="btn btn-light ms-1">🔍</button>
+    </form>
+
+    <div class="d-flex align-items-center gap-3">
+      <a href="../html/DangNhap.html" class="text-white  cart-btn">
+        <i class="fa-solid fa-user"></i> Tài khoản
+      </a>
+    </div>
+    <div class="d-flex align-items-center gap-3 position-relative">
+      <a href="../html/gioHang.html" class="text-white cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng
+      </a>
+      <span id="cart-count"
+            style="position:absolute; top:0; right:-5px;
+                  background:rgb(245, 126, 126); color:white; 
+                  padding:2px 6px; border-radius:50%; font-size:12px;
+                  pointer-events: none;">
+        0
+      </span>
+    </div>
+
+  </div>
+
+  <div class="container">
+    <ul id="menu">
+        <li id="danhmuc-li">Danh mục sản phẩm
+            <!-- Menu con sẽ được nhúng vào đây -->
+        </li>
+        <li><a href="../html/TrangChu.html">Trang chủ</a></li>
+        <li><a href="../html/gioithieu.html">Giới thiệu</a></li>
+        <li id="SanPham"><a href="../html/totalProduct.html">Sản Phẩm</a></li>
+        <li><a href="../html/lienhe.html">Liên hệ</a></li>
+    </ul>
+  </div>
+</header>
+<div class="container mt-4">
+    <div id = 'qc'>
+        <div><img src="../img/h1.png" alt="" width="640"></div>
+        <div><img src="../img/h2.png" alt="" width="640"></div>
+    </div>
+</div>
+<div class="container mt-4">
+    <nav class="mb-3">
+    <a href="../html/TrangChu.html" style="color: rgb(11, 8, 8); text-decoration: none;">
+                Trang chủ
+            </a>> <span class="breadcrumb-active">Sony</span>
+    </nav>
+</div>
+
+<div class="container mt-4">
+    <div id = 'spNoiBat'>
+
+    <div class="product-list-Sony">
+
+        <div class="product-card" onclick="openProduct(1)">
+            <span class="sale-badge">Giảm 20%</span>
+
+            <img class="product-img" src="../img/Sony nb.png">
+
+            <h5 class="product-name">Máy ảnh kỹ thuật số Sony ZV-E10</h5>
+
+            <p class="price-sale">13.590.000đ</p>
+            <p class="price-old">16.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(2)">
+            <span class="sale-badge">Giảm 14%</span>
+
+            <img class="product-img" src="../img/Sony_2.png">
+
+            <h5 class="product-name">Máy ảnh kỹ thuật số Sony ZV-E10L</h5>
+
+            <p class="price-sale">18.990.000đ</p>
+            <p class="price-old">16.290.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(3)">
+            <span class="sale-badge">Giảm 16%</span>
+
+            <img class="product-img" src="../img/Sony_3.png">
+
+            <h5 class="product-name">Máy ảnh kỹ thuật số Sony ILCE-6400 (Body Only)</h5>
+
+            <p class="price-sale">17.690.000đ</p>
+            <p class="price-old">20.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(4)">
+            <span class="sale-badge">Giảm 13%</span>
+
+            <img class="product-img" src="../img/Sony_4.png">
+
+            <h5 class="product-name">Máy ảnh kỹ thuật số Sony ILCE-6400M + Ống kính Zoom 18-135MM</h5>
+
+            <p class="price-sale">25.990.000đ</p>
+            <p class="price-old">29.990.000đ</p>
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <div class="product-card" onclick="openProduct(5)">
+
+            <img class="product-img" src="../img/Sony_5.png">
+
+            <h5 class="product-name">Lens máy ảnh Sony E 11mm F1.8</h5>
+
+            <p class="price-sale">10.990.000đ</p>
+            
+
+            <div class="bottom-row">
+                <span class="star">⭐ 5</span>
+                <span class="favorite">♡ Yêu thích</span>
+            </div>
+        </div>
+        <!-- Copy thêm nhiều card -->
+        
+    </div>
+    </div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+<script>
+  fetch('/html/footer.html')
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById('footer-placeholder').innerHTML = data;
+    });
+</script>
+<script>
+    function openProduct(id) {
+        window.location.href = `product1.html?id=${id}`;
+        }
+</script>
+<script src="../js/khongbiet.js"></script>
+<script>
+fetch('../html/danhmuc.html')
+  .then(response => response.text())
+  .then(data => {
+      document.getElementById('danhmuc-li').innerHTML += data;
+  });
+</script>
+</body>
+</html>
